@@ -1,4 +1,4 @@
-package pl.wsb.learningplatform.lesson.repository.repository;
+package pl.wsb.learningplatform.lesson.repository;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -6,7 +6,6 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.ContextConfiguration;
 import pl.wsb.learningplatform.LearningPlatformApplication;
 import pl.wsb.learningplatform.lesson.entity.Lesson;
-import pl.wsb.learningplatform.lesson.repository.LessonRepository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
