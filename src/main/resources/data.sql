@@ -72,10 +72,15 @@ insert into modules (title, description, is_active) values
 
 insert into course_modules (course_id, module_id, order_in_course, mandatory) values
     (1, 1, 1, true),
+    (1, 2,2, true),
     (2, 2, 1, true),
+    (2, 3, 2, true),
     (3, 3, 1, true),
+    (3, 4, 2, true),
     (4, 4, 1, true),
-    (5, 5, 1, true);
+    (4, 5, 2, true),
+    (5, 5, 1, true),
+    (2, 2, 1, true);
 
 
 insert into user_courses (user_id, course_id, enrollment_date) values

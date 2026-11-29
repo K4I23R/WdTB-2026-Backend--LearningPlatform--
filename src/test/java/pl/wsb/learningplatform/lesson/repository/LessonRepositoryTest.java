@@ -49,4 +49,16 @@ public class LessonRepositoryTest {
                         "Bezpieczeństwo na jachcie",
                         "Manewrowanie łodzią motorową");
     }
+
+
+    @Test
+    public void testFindByCourseId() {
+        assertThat(lessonRepository.findByCourseId(1L))
+                .extracting(Lesson::getTitle)
+                .containsExactlyInAnyOrder(
+                        "Budowa jachtu żaglowego",
+                        "Bezpieczeństwo na jachcie",
+                        "Podstawowe manewry żaglowe"
+                );
+    }
 }
