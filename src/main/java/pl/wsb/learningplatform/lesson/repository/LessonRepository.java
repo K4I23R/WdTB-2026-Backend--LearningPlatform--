@@ -7,4 +7,7 @@ import java.util.List;
 
 public interface LessonRepository extends JpaRepository<Lesson, Long> {
     List<Lesson> findByModuleId(Long moduleId);
+    List<Lesson> findByTitleContainingIgnoreCase(String title);
+    List<Lesson> findByDurationGreaterThanEqual(Float duration);
+    List<Lesson> findByDurationLessThanEqual(Float duration);
 }
