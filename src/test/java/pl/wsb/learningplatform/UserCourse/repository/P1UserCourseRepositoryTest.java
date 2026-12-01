@@ -1,4 +1,4 @@
-package pl.wsb.learningplatform.UserCourseRepository;
+package pl.wsb.learningplatform.UserCourse.repository;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
