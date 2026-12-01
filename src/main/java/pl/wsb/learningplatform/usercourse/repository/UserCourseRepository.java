@@ -11,11 +11,10 @@ public interface UserCourseRepository extends JpaRepository<UserCourse, Long> {
     List<UserCourse> findByCourse_LevelOrderByCourse_TitleAsc(CourseLevel course_level);
 
     @Query("""
-            select c.level as level, count(uc) as enrollmentCount
+            select c.level as courseLevel, count(uc) as enrollmentCount
             from UserCourse uc join uc.course c
             group by c.level
             order by count(uc) desc
             """)
-
     List<CourseLevelEnrollmentCount> courseLevelEnrollmentsByCourseLevel();
 }
