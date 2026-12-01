@@ -1,5 +1,6 @@
 package pl.wsb.learningplatform.UserCourseRepository;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -14,6 +15,7 @@ public class P1UserCourseRepositoryTest {
     private UserCourseRepository userCourseRepository;
 
     @Test
+    @DisplayName("P1 Znajdź wszystkie kursy o podanym poziomie kursu, posortowane alfabetycznie po tytule kursu")
     void p1findByCourse_LevelOrderByCourse_TitleAsc() {
         assertThat(userCourseRepository.findByCourse_LevelOrderByCourse_TitleAsc(CourseLevel.BEGINNER))
                 .extracting(userCourse -> userCourse.getCourse().getTitle())
