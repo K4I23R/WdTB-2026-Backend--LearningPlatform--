@@ -20,7 +20,7 @@ public class UserProfile {
     private String email;
 
     @Embedded
-    @Column(nullable = false)
+    @Column(nullable = true)
     private UserAdress address;
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
@@ -33,7 +33,9 @@ public class UserProfile {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.address = address;
+        if (address != null) {
+            this.address = address;
+        }
     }
 
     public Long getId() {

@@ -27,4 +27,10 @@ public class UserAdress {
     private String country;
 
     protected UserAdress() {}
+
+    public UserAdress(String street, String city, String country) {
+        this.street = street;
+        this.city = city;
+        this.country = country;
+    }
 }

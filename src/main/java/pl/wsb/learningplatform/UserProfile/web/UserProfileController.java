@@ -1,10 +1,9 @@
 package pl.wsb.learningplatform.UserProfile.web;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import pl.wsb.learningplatform.UserProfile.application.UserProfileService;
+import pl.wsb.learningplatform.UserProfile.dto.CreateUserProfileRequest;
 import pl.wsb.learningplatform.UserProfile.dto.UserProfileResponse;
 
 import java.util.List;
@@ -26,5 +25,11 @@ public class UserProfileController {
     @GetMapping("/{id}")
     public UserProfileResponse getUserProfileById(@PathVariable Long id) {
         return userProfileService.getUserProfileById(id);
+    }
+
+    @PostMapping
+    public ResponseEntity<UserProfileResponse> createUserProfile(@RequestBody CreateUserProfileRequest createUserProfileRequest) {
+        UserProfileResponse createdUserProfile = userProfileService.createUserProfile(createUserProfileRequest);
+        return ResponseEntity.ok(createdUserProfile);
     }
 }
