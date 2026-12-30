@@ -67,4 +67,8 @@ public class UserProfile {
     public UserAdress getAddress() {
         return address;
     }
+
+    public Long getUserAccountId() {
+        return userAccount.getId();
+    }
 }
