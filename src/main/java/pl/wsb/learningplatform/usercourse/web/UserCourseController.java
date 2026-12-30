@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pl.wsb.learningplatform.usercourse.application.UserCourseService;
+import pl.wsb.learningplatform.usercourse.dto.CourseEnrollmentsByCourseLevelResponse;
 import pl.wsb.learningplatform.usercourse.dto.EnrollUserCourseRequest;
 import pl.wsb.learningplatform.usercourse.dto.UpdateProgressRequest;
 import pl.wsb.learningplatform.usercourse.dto.UserCourseResponse;
@@ -41,5 +42,10 @@ public class UserCourseController {
     @PatchMapping("/{id}/progress")
     public void updateUserCourseProgress(@RequestBody UpdateProgressRequest request, @PathVariable Long id) {
         userCourseService.updateUserCourseProgress(request, id);
+    }
+
+    @GetMapping("/course-level-enrollments")
+    public List<CourseEnrollmentsByCourseLevelResponse> getCourseEnrollmentsByCourseLevel() {
+        return userCourseService.getCourseEnrollmentsByCourseLevel();
     }
 }

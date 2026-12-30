@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.wsb.learningplatform.UserProfile.repository.UserProfileRepository;
 import pl.wsb.learningplatform.course.repository.CourseRepository;
+import pl.wsb.learningplatform.usercourse.dto.CourseEnrollmentsByCourseLevelResponse;
 import pl.wsb.learningplatform.usercourse.dto.EnrollUserCourseRequest;
 import pl.wsb.learningplatform.usercourse.dto.UpdateProgressRequest;
 import pl.wsb.learningplatform.usercourse.dto.UserCourseResponse;
@@ -36,6 +37,12 @@ public class UserCourseService {
         return userCourseRepository.findById(id)
                 .map(UserCourseResponse::from)
                 .orElseThrow(() -> new IllegalArgumentException("User course with id " + id + " not found"));
+    }
+
+    public List<CourseEnrollmentsByCourseLevelResponse> getCourseEnrollmentsByCourseLevel() {
+        return userCourseRepository.courseLevelEnrollmentsByCourseLevel().stream()
+                .map(CourseEnrollmentsByCourseLevelResponse::from)
+                .toList();
     }
 
     @Transactional
