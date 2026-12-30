@@ -1,12 +1,15 @@
 package pl.wsb.learningplatform.usercourse.web;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pl.wsb.learningplatform.usercourse.application.UserCourseService;
+import pl.wsb.learningplatform.usercourse.dto.EnrollUserCourseRequest;
+import pl.wsb.learningplatform.usercourse.dto.UpdateProgressRequest;
 import pl.wsb.learningplatform.usercourse.dto.UserCourseResponse;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -26,5 +29,17 @@ public class UserCourseController {
     @GetMapping("/{id}")
     public UserCourseResponse getUserCourseById(@PathVariable Long id) {
         return userCourseService.getUserCourseById(id);
+    }
+
+    @PostMapping("/enroll")
+    public ResponseEntity<UserCourseResponse> enrollUserInCourse(@Valid @RequestBody EnrollUserCourseRequest request) {
+        UserCourseResponse response = userCourseService.EnrollUserInCourse(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.getId()).toUri();
+        return ResponseEntity.created(location).body(response);
+    }
+
+    @PatchMapping("/{id}/progress")
+    public void updateUserCourseProgress(@RequestBody UpdateProgressRequest request, @PathVariable Long id) {
+        userCourseService.updateUserCourseProgress(request, id);
     }
 }

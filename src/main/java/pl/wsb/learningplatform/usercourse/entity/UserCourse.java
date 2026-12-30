@@ -41,6 +41,30 @@ public class UserCourse {
         this.lastActivityDate = lastActivityDate;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setUserProfile(UserProfile userProfile) {
+        this.userProfile = userProfile;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
+    }
+
+    public void setEnrollmentDate(Date enrollmentDate) {
+        this.enrollmentDate = enrollmentDate;
+    }
+
+    public void setProgress(Integer progress) {
+        this.progress = progress;
+    }
+
+    public void setLastActivityDate(Date lastActivityDate) {
+        this.lastActivityDate = lastActivityDate;
+    }
+
     public Long getId() {
         return id;
     }
